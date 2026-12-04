@@ -35,5 +35,24 @@ router.post('/register', async (req, res) => {
     }
 });
 
+// UPDATE - Edit an existing user
+router.put('/edit/:id', async (req, res) => {
+    try {
+        const user = await User.updateUser(req.params.id, req.body);
+        res.status(200).send(user);
+    } catch (err) {
+        res.status(400).send({ message: err.message });
+    }
+});
+
+// DELETE - Delete an existing user
+router.delete('/delete/:id', async (req, res) => {
+    try {
+        const result = await User.deleteUser(req.params.id);
+        res.status(200).send(result);
+    } catch (err) {
+        res.status(400).send({ message: err.message });
+    }
+});
 
 module.exports = router;

@@ -1,3 +1,4 @@
+import { fetchData, setCurrentUser } from "./main.js";
 
 class User {
     constructor(firstName, lastName, email, username, password) {
@@ -27,8 +28,16 @@ function register(e) {
 
     let user = new User(firstName, lastName, email, username, password);
 
-    console.log(user);
-}
+    fetchData('/user/register', user, "POST")
+    .then(data => {
+        if (!data.message) {
+            setCurrentUser(data);
+            window.location.href = "post.html";
+        }
+    })
+    .catch(err => {
+        alert(err.message);
+    });}
 
 // Login form
 let loginForm = document.getElementById("loginForm");
@@ -48,5 +57,13 @@ function login(e) {
         password: password
     };
 
-    console.log(loginUser);
-}
+    fetchData('/user/login', loginUser, "POST")
+    .then(data => {
+        if (!data.message) {
+            setCurrentUser(data);
+            window.location.href = "post.html";
+        }
+    })
+    .catch(err => {
+        alert(err.message);
+    });}

@@ -22,17 +22,6 @@ createUserTable().catch(err => {
     console.error("Error creating USER table:", err);
 });
 
-
-// READ - Get all users
-async function getAllUsers() {
-    let sql = `
-        SELECT UserID, Username, Email, FirstName, LastName
-        FROM \`USER\`;
-    `;
-
-    return await query(sql);
-}
-
 // CREATE - Register a new user
 async function register(user) {
     const { firstName, lastName, username, email, password } = user;
@@ -113,5 +102,34 @@ async function register(user) {
     return safeUser;
 }
 
+// UPDATE - Update an existing user
+async function updateUser(userId, user) {
+    const { firstName, lastName, username, email } = user;
 
-module.exports = { getAllUsers, register, login };
+    const sql = `
+        UPDATE \`USER\`
+        SET FirstName = ?, LastName = ?,
+            Username = ?, Email = ?
+        WHERE UserID = ?;
+    `;
+
+    return await query(sql, [
+        firstName,
+        lastName,
+        username,
+        email,
+        userId
+    ]);
+}
+
+// DELETE - Delete an existing user
+async function deleteUser(userId) {
+    const sql = `
+        DELETE FROM \`USER\`
+        WHERE UserID = ?;
+    `;
+
+    return await query(sql, [userId]);
+}
+
+module.exports = { register, login, updateUser, deleteUser };

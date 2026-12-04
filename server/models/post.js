@@ -6,8 +6,8 @@ async function createPostTable() {
     const sql = `
         CREATE TABLE IF NOT EXISTS \`POST\` (
             PostID INT NOT NULL AUTO_INCREMENT,
-            Caption VARCHAR(255) NOT NULL,
-            Image VARCHAR(255) NOT NULL,
+            Caption VARCHAR(255) NULL,
+            Image VARCHAR(255) NULL,
             DatePosted TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
             UserID INT NOT NULL,
             PRIMARY KEY (PostID),
@@ -38,8 +38,12 @@ createPostTable().catch(err => {
  async function createPost(post) {
     const { caption, image, userId } = post;
 
-    if (!caption || !image || !userId) {
-        throw new Error("Caption, image, and user ID are required!");
+    if (!userId) {
+        throw new Error("User ID is required!");
+    }
+    
+    if (!caption?.trim() && !image) {
+        throw new Error("Please enter a caption or select an image!");
     }
 
     const sql = `
@@ -61,4 +65,31 @@ createPostTable().catch(err => {
     };
 }
 
-module.exports = { createPostTable, getPostById, createPost };
+// UPDATE - Edit an existing post
+async function updatePost(postId, post) {
+    const { caption, image } = post;
+
+    const sql = `
+        UPDATE \`POST\`
+        SET Caption = ?, Image = ?
+        WHERE PostID = ?;
+    `;
+
+    return await query(sql, [
+        caption,
+        image,
+        postId
+    ]);
+}
+
+// DELETE - Delete an existing post
+async function deletePost(postId) {
+    const sql = `
+        DELETE FROM \`POST\`
+        WHERE PostID = ?;
+    `;
+
+    return await query(sql, [postId]);
+}
+
+module.exports = { createPostTable, getPostById, createPost, updatePost, deletePost };
