@@ -75,16 +75,12 @@ To run this social media application locally, follow the steps below.
 
 Open a terminal and run:
 
-```bash
 git clone https://github.com/ggrath10/WADProject.git
 cd WADProject
-```
 
 ### 3. Install Dependencies
 
-```bash
 npm install
-```
 
 This installs the packages used in the project, including Express, MySQL2, bcrypt, dotenv, and Nodemon.
 
@@ -92,9 +88,7 @@ This installs the packages used in the project, including Express, MySQL2, bcryp
 
 Make sure MySQL Server is running. For a new database setup, run the following command from the project folder:
 
-```bash
 mysql -u root -p < database/schema.sql
-```
 
 Enter your MySQL password when prompted. This creates the WADProject database and its USER, POST, and COMMENT tables. If the tables already exist, this setup step does not need to be repeated.
 
@@ -102,20 +96,16 @@ Enter your MySQL password when prompted. This creates the WADProject database an
 
 Create a file named `.env` in the main project folder and add the following:
 
-```env
 MYSQL_HOST=localhost
 MYSQL_USERNAME=root
 MYSQL_PSWD=your_mysql_password
 MYSQL_DB=WADProject
-```
 
 Replace the placeholder password with your own MySQL password. If you use a different MySQL account, change the username as well. The `.env` file is excluded by `.gitignore` and should not be committed to GitHub.
 
 ### 6. Start the Application
 
-```bash
 npm run dev
-```
 
 Open a web browser and go to [http://localhost:3000](http://localhost:3000).
 
