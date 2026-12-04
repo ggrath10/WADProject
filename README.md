@@ -129,16 +129,12 @@ The backend also supports create, read, update, and delete operations for the US
 
 To verify that posts are being saved, open another terminal and connect to MySQL:
 
-```bash
 mysql -u root -p
-```
 
 Then run:
 
-```sql
 USE WADProject;
 SELECT * FROM `POST`;
-```
 
 ## Future Work and Enhancements
 
